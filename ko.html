@@ -1324,7 +1324,7 @@ class Component extends DCLogic {
     var qaItems = QA.map(function (q, i) { var o = !!qaOpen[i]; return { no: i + 1, q: q[0], a: q[1], open: o, sign: o ? '−' : '＋', rowStyle: 'border-bottom: 1px solid #E1E8F0; background: ' + (i % 2 ? '#F6F9FD' : '#FFFFFF') + ';', toggle: function () { var x = Object.assign({}, (self.state || {}).qa || {}); x[i] = !x[i]; self.setState({ qa: x }); } }; });
     var kqOpen = s.kq || {};
     var kqItems = KRQA.map(function (q, i) { var o = !!kqOpen[i]; return { no: i + 1, q: q[0], a: q[1], open: o, sign: o ? '−' : '＋', rowStyle: 'border-bottom: 1px solid #E1E8F0; background: ' + (i % 2 ? '#F6F9FD' : '#FFFFFF') + ';', toggle: function () { var x = Object.assign({}, (self.state || {}).kq || {}); x[i] = !x[i]; self.setState({ kq: x }); } }; });
-    var newsList = (s.newsData || NEWS_DEFAULT).slice().sort(function (a, b) { if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1; return a.date < b.date ? 1 : -1; }).map(function (n) { return Object.assign({}, n, { title: (n.pin ? '📌 ' : '') + n.title }); });
+    var newsList = (s.newsData || NEWS_DEFAULT).slice().sort(function (a, b) { if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1; return a.date < b.date ? 1 : -1; }).map(function (n) { return Object.assign({}, n, { title: (n.pin ? '📌 ' : '') + n.title, date: n.pin ? '' : n.date }); });
     var ans = s.ans || {};
     var noCount = 0, answered = 0;
     var BTN = 'min-height: 40px; min-width: 72px; border-radius: 20px; font: inherit; font-weight: 700; cursor: pointer; ';
