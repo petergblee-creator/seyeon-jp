@@ -1102,7 +1102,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSevQzlhgkgap0op6dqyYvPQt76ykDsQnmt7DGhrQvfp15jkeg/viewform'; // Google フォームのURLを入れる（空ならメールで代替）
 var POP_KEY = 'sy_pop_until';
 function popHidden() { try { if (sessionStorage.getItem('sy_pop_closed')) return true; } catch (e) {} var v = 0; try { v = +localStorage.getItem(POP_KEY) || 0; } catch (e) {} try { var m = document.cookie.match(/(?:^|; )sy_pop_until=(\d+)/); if (m) v = Math.max(v, +m[1]); } catch (e) {} return !!v && Date.now() < v; }
-function popHide(days) { var d = new Date(); if (days === 1) { d.setHours(24, 0, 0, 0); } else { d = new Date(Date.now() + days * 86400000); } var t = d.getTime(); try { localStorage.setItem(POP_KEY, String(t)); } catch (e) {} try { document.cookie = 'sy_pop_until=' + t + '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax'; } catch (e) {} popSession(); }
+function popHide(days) { var d = new Date(); if (days === 1) { d.setHours(24, 0, 0, 0); } else { d = new Date(Date.now() + days * 86400000); } var t = d.getTime(); try { localStorage.setItem(POP_KEY, String(t)); } catch (e) {} try { document.cookie = 'sy_pop_until=' + t + '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax'; } catch (e) {} popSession(); try { var tt = document.createElement('div'); tt.textContent = days === 1 ? '今日は表示しません' : '14日間表示しません'; tt.style.cssText = 'position:fixed;right:20px;bottom:70px;z-index:9999;background:#1A2B4A;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)'; document.body.appendChild(tt); setTimeout(function () { tt.remove(); }, 2500); } catch (e) {} }
 function popSession() { try { sessionStorage.setItem('sy_pop_closed', '1'); } catch (e) {} }
 function splitLbl(s) { var i = s.search(/[（(]/); return i > 0 ? [s.slice(0, i), s.slice(i)] : [s, '']; }
 var MENU = [
@@ -1424,5 +1424,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="/mascot.js?v=3" defer></script>
 </body>
 </html>
