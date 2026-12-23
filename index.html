@@ -1308,9 +1308,12 @@ var HUB_SUB = '全サービスを1ページで';
 var SM_BASE = 'background: none; border: 0; padding: 0 0 0 calc(4px + 1em); text-indent: -1em; text-align: left; color: #C9D8F2; font: inherit; font-size: 13px; line-height: 1.45; cursor: pointer';
 var SM_HUB = 'background: rgba(255,210,122,0.14); border: 1px solid rgba(255,210,122,0.6); border-radius: 4px; padding: 6px 8px 6px calc(8px + 1.1em); text-indent: -1.1em; text-align: left; color: #FFD27A; font: inherit; font-size: 14.5px; font-weight: 700; line-height: 1.4; cursor: pointer; margin: 2px 0 6px';
 var SIDE = 'display: block; width: 100%; min-height: 46px; padding: 0 16px; text-align: left; border: 0; border-bottom: 1px solid #D8E2EE; font: inherit; font-size: 14px; cursor: pointer; ';
+function hashPage() { var h = (location.hash || '').slice(1); var ok = false; MENU.forEach(function (m) { m.subs.forEach(function (sb) { if (sb[0] === h && h !== 'fee') ok = true; }); }); return ok ? h : 'home'; }
 class Component extends DCLogic {
   componentDidMount() {
     var self = this;
+    var hp = hashPage(); if (hp !== 'home') self.setState({ page: hp });
+    try { window.addEventListener('hashchange', function () { var k = hashPage(); if (k !== ((self.state || {}).page || 'home')) { self.setState({ page: k }); try { window.scrollTo(0, 0); } catch (e) {} } }); } catch (e) {}
     try { setInterval(function () { self.setState({ tick: Date.now() }); }, 30000); } catch (e) {}
     try { fetch('notices.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var x = d && d['ja']; if (x && x.length) self.setState({ newsData: x }); }).catch(function () {}); } catch (e) {}
   }
