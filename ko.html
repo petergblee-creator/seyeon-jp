@@ -1010,6 +1010,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 <div style="padding: 14px 8px; border-bottom: 1px solid #E1E8F0; display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; gap: 10px; align-items: baseline"><span style="font-size: 13px; color: #777777; min-width: 80px">{{n.date}}</span><b>{{n.title}}</b></div>
 <span style="color: #333333; padding-left: 90px; font-size: 14px; white-space: pre-line; line-height: 1.8">{{n.body}}</span>
+<sc-if value="{{n.hasLink}}" hint-placeholder-val="{{false}}"><a href="{{n.link}}" style="align-self: flex-start; margin: 4px 0 2px 90px; padding: 6px 14px; min-height: 24px; border: 1px solid #3E6DB0; background: #EEF4FC; color: #24549A; font-size: 14px; font-weight: 700; text-decoration: none">자세히 보기 (일본어) ▶</a></sc-if>
 </div>
 </sc-for>
 </div>
@@ -1326,7 +1327,7 @@ class Component extends DCLogic {
     var qaItems = QA.map(function (q, i) { var o = !!qaOpen[i]; return { no: i + 1, q: q[0], a: q[1], open: o, sign: o ? '−' : '＋', rowStyle: 'border-bottom: 1px solid #E1E8F0; background: ' + (i % 2 ? '#F6F9FD' : '#FFFFFF') + ';', toggle: function () { var x = Object.assign({}, (self.state || {}).qa || {}); x[i] = !x[i]; self.setState({ qa: x }); } }; });
     var kqOpen = s.kq || {};
     var kqItems = KRQA.map(function (q, i) { var o = !!kqOpen[i]; return { no: i + 1, q: q[0], a: q[1], open: o, sign: o ? '−' : '＋', rowStyle: 'border-bottom: 1px solid #E1E8F0; background: ' + (i % 2 ? '#F6F9FD' : '#FFFFFF') + ';', toggle: function () { var x = Object.assign({}, (self.state || {}).kq || {}); x[i] = !x[i]; self.setState({ kq: x }); } }; });
-    var newsList = NVIS(s.newsData || NEWS_DEFAULT).slice().sort(function (a, b) { if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1; if (!!a.archive !== !!b.archive) return a.archive ? 1 : -1; return a.date < b.date ? 1 : -1; }).map(function (n) { return Object.assign({}, n, { title: (n.pin ? '📌 ' : '') + n.title, date: n.pin ? '' : n.date }); });
+    var newsList = NVIS(s.newsData || NEWS_DEFAULT).slice().sort(function (a, b) { if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1; if (!!a.archive !== !!b.archive) return a.archive ? 1 : -1; return a.date < b.date ? 1 : -1; }).map(function (n) { var lk = String(n.body || '').match(/\n*(https?:\/\/[^\s<>"']+)\s*$/); return Object.assign({}, n, { body: lk ? n.body.slice(0, lk.index) : n.body, link: lk ? lk[1] : '', hasLink: !!lk, title: (n.pin ? '📌 ' : '') + n.title, date: n.pin ? '' : n.date }); });
     var ans = s.ans || {};
     var noCount = 0, answered = 0;
     var BTN = 'min-height: 40px; min-width: 72px; border-radius: 20px; font: inherit; font-weight: 700; cursor: pointer; ';
