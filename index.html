@@ -142,12 +142,14 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 
 <sc-if value="{{on.home}}" hint-placeholder-val="{{true}}">
 <div class="sy-anim">
-<section style="background: #F1F6FD; border-bottom: 1px solid #D8E2EE">
-<div style="max-width: 1200px; margin: 0 auto; padding: 44px 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<section style="position: relative; overflow: hidden; background: #0A1226; border-bottom: 1px solid #D8E2EE">
+<video src="video/intro-jp.mp4" poster="video/intro-jp-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6,12,30,0.86) 0%, rgba(6,12,30,0.66) 55%, rgba(6,12,30,0.40) 100%)"></div>
+<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 44px 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="display: inline-block; background: #3E6DB0; color: #FFFFFF; font-weight: 700; font-size: clamp(16px, 2vw, 20px); padding: 6px 16px; border-radius: 4px; letter-spacing: 0.04em">日本語で完結・渡韓不要</span><span style="font-size: 14px; font-weight: 700; color: #3E6DB0">在韓日系法人・日本人個人の会計・税務</span></div>
-<h1 style="margin: 0; font-size: clamp(22px, 2.8vw, 31px); line-height: 1.5; font-weight: 700">慣例どおりに続けてきた処理で、<br>何年も損をしていませんか。</h1>
-<p style="margin: 0; color: #333333; font-size: 15px; line-height: 1.8">「前任者のやり方のまま」「事務所に任せたまま」。確認しようと思わなければ、見落としは何年も続きます。AIに聞いても一般論は返ってきますが、大切なのは貴社の状態を言葉にして「こうなっていませんか」と一つずつ確かめることです。</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="display: inline-block; background: #3E6DB0; color: #FFFFFF; font-weight: 700; font-size: clamp(16px, 2vw, 20px); padding: 6px 16px; border-radius: 4px; letter-spacing: 0.04em">日本語で完結・渡韓不要</span><span style="font-size: 14px; font-weight: 700; color: #A9C8F2">在韓日系法人・日本人個人の会計・税務</span></div>
+<h1 style="margin: 0; font-size: clamp(22px, 2.8vw, 31px); line-height: 1.5; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0,0,0,0.45)">慣例どおりに続けてきた処理で、<br>何年も損をしていませんか。</h1>
+<p style="margin: 0; color: #DDE6F3; font-size: 15px; line-height: 1.8; text-shadow: 0 1px 6px rgba(0,0,0,0.5)">「前任者のやり方のまま」「事務所に任せたまま」。確認しようと思わなければ、見落としは何年も続きます。AIに聞いても一般論は返ってきますが、大切なのは貴社の状態を言葉にして「こうなっていませんか」と一つずつ確かめることです。</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
 <button type="button" onClick="{{go.check}}" style="min-height: 60px; padding: 6px 20px; line-height: 1.35; background: #3E6DB0; color: #FFFFFF; border: 0; border-radius: 3px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">1分セルフチェック ▶<br><span style="font-size: 12px; font-weight: 400">10の質問でセルフチェック</span></button>
 <button type="button" onClick="{{go.service}}" style="min-height: 60px; padding: 6px 20px; line-height: 1.35; background: #FFFFFF; color: #B5532A; border: 2px solid #B5532A; border-radius: 3px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">会計士の無料診断 ▶<br><span style="font-size: 12px; font-weight: 400">資料をやりとりして書面で</span></button>
@@ -171,9 +173,6 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 </div>
 </div>
 <div style="flex: 0 1 460px; min-width: 280px; display: flex; flex-direction: column; gap: 14px">
-<div style="border: 2px solid #3E6DB0; background: #0A1226; line-height: 0">
-<video src="video/intro-jp.mp4" poster="video/intro-jp-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" controls="controls" preload="auto" aria-label="紹介動画" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0A1226"></video>
-</div>
 <div style="background: #FFFFFF; border: 2px solid #3E6DB0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 16px; padding-bottom: 6px; border-bottom: 2px solid #3E6DB0; display: flex; justify-content: space-between; align-items: baseline"><span><span style="color: #F08C8C">■</span> お知らせ・コラム</span><button type="button" onClick="{{go.news}}" style="background: none; border: 0; font: inherit; font-size: 13px; color: #3E6DB0; cursor: pointer">一覧 ▶</button></h2>
 <div style="display: flex; flex-direction: column; font-size: 14px">
