@@ -45,6 +45,13 @@
 @media(max-width:860px){.sy-bar>div{padding:4px 12px!important;gap:10px!important;font-size:12px!important}.sy-bar span{display:none}.sy-bar b{display:none}.sy-bar button{margin-left:auto}.sy-bar button{padding:3px 10px!important;font-size:12px!important}.sy-barsp{height:30px!important}.sy-subside{display:none}}
 </style>
 <style>@media(max-width:480px){.sy-team-lbl{display:none}}</style>
+<style>
+.vhero{position:relative;background:#02040C;line-height:0;animation:none!important}
+.vhero video{display:block;width:100%;height:min(56.25vw,calc(100vh - 300px));min-height:200px;object-fit:cover}
+@media(min-aspect-ratio:21/9){.vhero video{object-fit:contain}}
+.vsnd{position:absolute;right:16px;bottom:16px;min-height:40px;padding:0 14px;background:rgba(2,4,12,.6);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:20px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}
+@media(max-width:600px){.vsnd{right:8px;bottom:8px;min-height:32px;padding:0 10px;font-size:11px}}
+</style>
 </head>
 <body>
 <x-dc>
@@ -142,37 +149,22 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 
 <sc-if value="{{on.home}}" hint-placeholder-val="{{true}}">
 <div class="sy-anim">
-<section style="position: relative; overflow: hidden; background: #0A1226; border-bottom: 1px solid #D8E2EE">
-<video src="video/intro-jp.mp4" poster="video/intro-jp-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none"></video>
-<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6,12,30,0.86) 0%, rgba(6,12,30,0.66) 55%, rgba(6,12,30,0.40) 100%)"></div>
-<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 44px 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<section class="vhero" aria-label="紹介動画">
+<video src="video/intro-jp-white.mp4" poster="video/intro-jp-white-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-label="世淵（セヨン）会計法人の紹介動画"></video>
+<button type="button" class="vsnd" data-on="音声オフ" data-off="音声オン">音声オン</button>
+</section>
+<section style="border-bottom: 1px solid #D8E2EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 16px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="display: inline-block; background: #3E6DB0; color: #FFFFFF; font-weight: 700; font-size: clamp(16px, 2vw, 20px); padding: 6px 16px; border-radius: 4px; letter-spacing: 0.04em">日本語で完結・渡韓不要</span><span style="font-size: 14px; font-weight: 700; color: #A9C8F2">在韓日系法人・日本人個人の会計・税務</span></div>
-<h1 style="margin: 0; font-size: clamp(22px, 2.8vw, 31px); line-height: 1.5; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0,0,0,0.45)">慣例どおりに続けてきた処理で、<br>何年も損をしていませんか。</h1>
-<p style="margin: 0; color: #DDE6F3; font-size: 15px; line-height: 1.8; text-shadow: 0 1px 6px rgba(0,0,0,0.5)">「前任者のやり方のまま」「事務所に任せたまま」。確認しようと思わなければ、見落としは何年も続きます。AIに聞いても一般論は返ってきますが、大切なのは貴社の状態を言葉にして「こうなっていませんか」と一つずつ確かめることです。</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="display: inline-block; background: #3E6DB0; color: #FFFFFF; font-weight: 700; font-size: clamp(16px, 2vw, 20px); padding: 6px 16px; border-radius: 4px; letter-spacing: 0.04em">日本語で完結・渡韓不要</span><span style="font-size: 14px; font-weight: 700; color: #2F5590">在韓日系法人・日本人個人の会計・税務</span></div>
+<h1 style="margin: 0; font-size: clamp(22px, 2.8vw, 31px); line-height: 1.5; font-weight: 700; color: #0B2A6B">慣例どおりに続けてきた処理で、<br>何年も損をしていませんか。</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
 <button type="button" onClick="{{go.check}}" style="min-height: 60px; padding: 6px 20px; line-height: 1.35; background: #3E6DB0; color: #FFFFFF; border: 0; border-radius: 3px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">1分セルフチェック ▶<br><span style="font-size: 12px; font-weight: 400">10の質問でセルフチェック</span></button>
 <button type="button" onClick="{{go.service}}" style="min-height: 60px; padding: 6px 20px; line-height: 1.35; background: #FFFFFF; color: #B5532A; border: 2px solid #B5532A; border-radius: 3px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">会計士の無料診断 ▶<br><span style="font-size: 12px; font-weight: 400">資料をやりとりして書面で</span></button>
 </div>
-<div class="hero-1stop" style="background: #FFFFFF; border: 2px solid #3E6DB0; padding: 12px 16px; margin-top: 8px; max-width: 640px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-<div style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 2px; text-align: center">
-<span style="font-size: 13px; color: #555555">会計・税務・監査から労務・法務まで</span>
-<span style="font-size: 32px; font-weight: 700; color: #3E6DB0; letter-spacing: 0.08em; line-height: 1.25">ワンストップ</span>
-<span style="font-size: 13px; color: #333333">すべての案件を、公認会計士が一貫して対応いたします。</span>
+<details style="font-size: 14px; color: #333333"><summary style="cursor: pointer; color: #3E6DB0; font-weight: 700">くわしく読む</summary><p style="margin: 8px 0 0; line-height: 1.8">「前任者のやり方のまま」「事務所に任せたまま」。確認しようと思わなければ、見落としは何年も続きます。AIに聞いても一般論は返ってきますが、大切なのは貴社の状態を言葉にして「こうなっていませんか」と一つずつ確かめることです。</p></details>
 </div>
-<div style="flex: 1 1 230px; display: flex; gap: 10px; align-items: center; border-left: 1px solid #D8E2EE; padding-left: 16px">
-<img src="img/profile.jpg" alt="韓国公認会計士 イ・ギュボム" style="width: 58px; height: 66px; object-fit: cover; object-position: 50% 12%; border-radius: 4px; flex: 0 0 auto">
-<div style="display: flex; flex-direction: column; gap: 1px; text-align: left; line-height: 1.45">
-<span style="font-size: 12px; color: #555555">韓国公認会計士・USCPA</span>
-<b style="font-size: 17px">イ・ギュボム</b><span style="font-size: 12px; color: #3E6DB0">「ピーター」とお呼びください</span>
-<span style="font-size: 12px; color: #2F5590">日系企業実務経験・在住経験5年</span>
-<span style="font-size: 12px; color: #2F5590">日商簿記2級</span>
-<span style="font-size: 12px; color: #2F5590">ソウル駅三（ヨクサム）税務署 情報公開審議会 委員</span>
-</div>
-</div>
-</div>
-</div>
-<div style="flex: 0 1 460px; min-width: 280px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 0 1 460px; min-width: 280px">
 <div style="background: #FFFFFF; border: 2px solid #3E6DB0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
 <h2 style="margin: 0; font-size: 16px; padding-bottom: 6px; border-bottom: 2px solid #3E6DB0; display: flex; justify-content: space-between; align-items: baseline"><span><span style="color: #F08C8C">■</span> お知らせ・コラム</span><button type="button" onClick="{{go.news}}" style="background: none; border: 0; font: inherit; font-size: 13px; color: #3E6DB0; cursor: pointer">一覧 ▶</button></h2>
 <div style="display: flex; flex-direction: column; font-size: 14px">
@@ -186,7 +178,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 <div class="home-top">
 <section style="max-width: 1200px; margin: 0 auto; padding: 16px 16px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; border: 1px solid #D8E2EE; padding: 18px">
-<div style="flex: 0 0 150px; display: flex; flex-direction: column; gap: 6px"><img src="img/profile.jpg" alt="イ・ギュボムの写真" style="width: 150px; height: 190px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE"><span class="sy-cred-m" style="font-size: 12px; line-height: 1.5; color: #2F5590; font-weight: 700">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span></div>
+<div style="flex: 0 0 150px; display: flex; flex-direction: column; gap: 6px"><img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="width: 150px; height: 190px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE"><span class="sy-cred-m" style="font-size: 12px; line-height: 1.5; color: #2F5590; font-weight: 700">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span></div>
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-size: 20px">韓国公認会計士 イ・ギュボム <span style="font-size: 15px; color: #555555; font-weight: 400">（ピーター）</span></b>
 <span class="sy-cred-pc" style="font-size: 14px; color: #2F5590; font-weight: 700; background: #F2F7FD; padding: 4px 10px; border-radius: 4px; align-self: flex-start">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span>
@@ -599,7 +591,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start">
 <div style="border: 2px solid #3E6DB0; padding: 16px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
-<img src="img/profile.jpg" alt="イ・ギュボムの写真" style="width: 120px; height: 150px; object-fit: cover; object-position: top">
+<img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="width: 120px; height: 150px; object-fit: cover; object-position: top">
 <span style="font-size: 12px; background: #3E6DB0; color: #FFFFFF; padding: 2px 8px">窓口・統括</span>
 <b style="font-size: 17px">イ・ギュボム</b>
 <span style="font-size: 13px; color: #555555">副代表｜公認会計士（韓国・米国）</span>
@@ -649,7 +641,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 
 <sc-if value="{{on.about}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<img src="img/profile.jpg" alt="イ・ギュボムの写真" style="flex: 0 0 auto; width: 180px; height: 230px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE">
+<img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="flex: 0 0 auto; width: 180px; height: 230px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; color: #3E6DB0; font-weight: 700">日本語で完結・渡韓不要</span>
 <b style="font-size: 24px">イ・ギュボム（李奎範）</b>
@@ -1314,6 +1306,7 @@ class Component extends DCLogic {
     var self = this;
     var hp = hashPage(); if (hp !== 'home') self.setState({ page: hp });
     try { window.addEventListener('hashchange', function () { var k = hashPage(); if (k !== ((self.state || {}).page || 'home')) { self.setState({ page: k }); try { window.scrollTo(0, 0); } catch (e) {} } }); } catch (e) {}
+    try { var sc = function () { if (window.scrollY > window.innerHeight * 0.7) { window.removeEventListener('scroll', sc); self.setState({ past: true }); } }; window.addEventListener('scroll', sc, { passive: true }); } catch (e) {}
     try { setInterval(function () { self.setState({ tick: Date.now() }); }, 30000); } catch (e) {}
     try { fetch('notices.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var x = d && d['ja']; if (x && x.length) self.setState({ newsData: x }); }).catch(function () {}); } catch (e) {}
   }
@@ -1417,7 +1410,7 @@ class Component extends DCLogic {
       back: function () { var p = ((self.state || {}).path || []).slice(); p.pop(); self.setState({ path: p }); },
       reset: function () { self.setState({ path: [] }); },
       upd: (function () { var d = new Date(Date.now() - 2 * 864e5); return '最終更新 ' + d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); })(), kr: kr, clk: clk, clkT: (function () { try { var p = {}; new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return { date: LANG_JA ? (p.year + '年' + p.month + '月' + p.day + '日（' + p.weekday + '）') : (p.year + '년 ' + p.month + '월 ' + p.day + '일 (' + ({'日':'일','月':'월','火':'화','水':'수','木':'목','金':'금','土':'토'}[p.weekday] || p.weekday) + ')'), time: p.hour + ':' + p.minute }; } catch (e) { return { date: '', time: '' }; } })(), jp: jp, qa: qaItems, kq: kqItems, news: newsList, newsTop: newsList.filter(function (n) { return !n.archive; }).slice(0, 4), heroNews: NVIS(s.newsData || NEWS_DEFAULT).slice().sort(function (a, b) { if (!!a.pin !== !!b.pin) return a.pin ? -1 : 1; if (!!a.archive !== !!b.archive) return a.archive ? 1 : -1; return a.date < b.date ? 1 : -1; }).filter(function (n) { return !n.archive; }).slice(0, 6).map(function (n) { var t = new Date(n.date + 'T00:00:00+09:00').getTime(); var base = 'border: 0; border-bottom: 1px dotted #AAB6C5; padding: 7px 6px; text-align: left; font: inherit; color: #1A2B4A; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%; '; return Object.assign({}, n, { pre: n.pin ? '📌 ' : '', isNew: !n.pin && (Date.now() - t) < 7 * 864e5, rowSt: base + (n.pin ? 'background: #F2F5F9; color: #4A5565; font-size: 13px; border-radius: 4px;' : 'background: none;') }); }),
-      showPopup: s.popup !== false && !popHidden(),
+      showPopup: (s.past || page !== 'home') && s.popup !== false && !popHidden(),
       popToday: function () { popHide(1); self.setState({ popup: false }); },
       pop14: function () { popHide(14); self.setState({ popup: false }); },
       openForm: function () { try { window.open(FORM_URL, '_blank'); } catch (e) {} },
@@ -1430,6 +1423,15 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+(function(){
+var on=false;
+function V(){return document.querySelector('.vhero video');}
+function keep(){var v=V();if(!v)return;if(!on&&!v.muted)v.muted=true;if(v.paused&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vsnd');if(!b)return;on=!on;var v=V();if(on)v.currentTime=0;v.muted=!on;b.textContent=on?b.getAttribute('data-on'):b.getAttribute('data-off');keep();});
+document.addEventListener('visibilitychange',keep);setInterval(keep,800);
+})();
 </script>
 <script src="/mascot.js?v=5" defer></script>
 </body>
