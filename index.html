@@ -46,9 +46,9 @@
 </style>
 <style>@media(max-width:480px){.sy-team-lbl{display:none}}</style>
 <style>
-.vhero{position:relative;background:#02040C;line-height:0;animation:none!important}
-.vhero video{display:block;width:100%;height:min(56.25vw,calc(100vh - 300px));min-height:200px;object-fit:cover}
-@media(min-aspect-ratio:21/9){.vhero video{object-fit:contain}}
+.vhero{background:#F1F6FD;padding:20px 0;line-height:0;animation:none!important}
+.vbox{position:relative;width:min(75vw,calc((100vh - 345px)*16/9));min-width:min(92vw,560px);margin:0 auto;border-radius:10px;overflow:hidden;background:#02040C;box-shadow:0 6px 22px rgba(11,42,107,.18)}
+.vhero video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .vsnd{position:absolute;right:16px;bottom:16px;min-height:40px;padding:0 14px;background:rgba(2,4,12,.6);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:20px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}
 @media(max-width:600px){.vsnd{right:8px;bottom:8px;min-height:32px;padding:0 10px;font-size:11px}}
 </style>
@@ -150,8 +150,8 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 <sc-if value="{{on.home}}" hint-placeholder-val="{{true}}">
 <div class="sy-anim">
 <section class="vhero" aria-label="紹介動画">
-<video src="video/intro-jp-white.mp4" poster="video/intro-jp-white-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-label="世淵（セヨン）会計法人の紹介動画"></video>
-<button type="button" class="vsnd" data-on="音声オフ" data-off="音声オン">音声オン</button>
+<div class="vbox"><video src="video/intro-jp-white2.mp4" poster="video/intro-jp-white2-poster.jpg" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-label="世淵（セヨン）会計法人の紹介動画"></video>
+<button type="button" class="vsnd" data-on="音声オフ" data-off="音声オン">音声オン</button></div>
 </section>
 <section style="border-bottom: 1px solid #D8E2EE">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 16px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
@@ -178,7 +178,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 <div class="home-top">
 <section style="max-width: 1200px; margin: 0 auto; padding: 16px 16px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; border: 1px solid #D8E2EE; padding: 18px">
-<div style="flex: 0 0 150px; display: flex; flex-direction: column; gap: 6px"><img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="width: 150px; height: 190px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE"><span class="sy-cred-m" style="font-size: 12px; line-height: 1.5; color: #2F5590; font-weight: 700">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span></div>
+<div style="flex: 0 0 150px; display: flex; flex-direction: column; gap: 6px"><img src="img/profile-white2.jpg" alt="イ・ギュボムの写真" style="width: 150px; height: 190px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE"><span class="sy-cred-m" style="font-size: 12px; line-height: 1.5; color: #2F5590; font-weight: 700">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span></div>
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-size: 20px">韓国公認会計士 イ・ギュボム <span style="font-size: 15px; color: #555555; font-weight: 400">（ピーター）</span></b>
 <span class="sy-cred-pc" style="font-size: 14px; color: #2F5590; font-weight: 700; background: #F2F7FD; padding: 4px 10px; border-radius: 4px; align-self: flex-start">日本で5年勤務・韓国公認会計士・USCPA（米国公認会計士）・日商簿記2級・デロイト出身</span>
@@ -591,7 +591,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start">
 <div style="border: 2px solid #3E6DB0; padding: 16px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
-<img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="width: 120px; height: 150px; object-fit: cover; object-position: top">
+<img src="img/profile-white2.jpg" alt="イ・ギュボムの写真" style="width: 120px; height: 150px; object-fit: cover; object-position: top">
 <span style="font-size: 12px; background: #3E6DB0; color: #FFFFFF; padding: 2px 8px">窓口・統括</span>
 <b style="font-size: 17px">イ・ギュボム</b>
 <span style="font-size: 13px; color: #555555">副代表｜公認会計士（韓国・米国）</span>
@@ -641,7 +641,7 @@ a{color:#3E6DB0}a:hover{color:#163A75}
 
 <sc-if value="{{on.about}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<img src="img/profile-white.jpg" alt="イ・ギュボムの写真" style="flex: 0 0 auto; width: 180px; height: 230px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE">
+<img src="img/profile-white2.jpg" alt="イ・ギュボムの写真" style="flex: 0 0 auto; width: 180px; height: 230px; object-fit: cover; object-position: top; border: 1px solid #D8E2EE">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; color: #3E6DB0; font-weight: 700">日本語で完結・渡韓不要</span>
 <b style="font-size: 24px">イ・ギュボム（李奎範）</b>
